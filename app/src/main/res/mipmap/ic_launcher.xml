@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 7.1 and older (Fire OS 6) can't draw adaptive icons: the same picture as a plain layer list -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/bg" />
+    <item android:drawable="@drawable/ic_fg" />
+</layer-list>

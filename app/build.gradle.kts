@@ -18,7 +18,7 @@ android {
 
     defaultConfig {
         applicationId = "app.wyzecamrtsp.tv"
-        minSdk = 26
+        minSdk = 25
         targetSdk = 35
         versionCode = 7
         versionName = "1.0.6"
@@ -34,6 +34,9 @@ android {
             }
         }
     }
+
+    // Fire OS 6 / Android 7.1: java.util.Base64 (Sdp.kt) comes from the desugaring library below
+    compileOptions { isCoreLibraryDesugaringEnabled = true }
 
     testOptions { unitTests.isReturnDefaultValues = true }
 
@@ -54,5 +57,6 @@ dependencies {
     implementation("androidx.media3:media3-exoplayer-rtsp:$media3")
     implementation("androidx.media3:media3-ui:$media3")
     implementation("com.google.zxing:core:3.5.3")
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
     testImplementation("junit:junit:4.13.2")
 }
