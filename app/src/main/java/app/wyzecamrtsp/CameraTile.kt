@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
@@ -39,7 +40,14 @@ class CameraTile(ctx: Context, var cam: Cam, private val full: Boolean) : FrameL
     private val ui = Handler(Looper.getMainLooper())
     /** Grid tiles can zoom to fill (no black bars, edges cropped); full screen always shows the whole picture. */
     private val zoom = !full && Store.gridFill
-    private val playerView = (if (zoom) LayoutInflater.from(ctx).inflate(R.layout.player_texture, this, false) as PlayerView
+    /**
+     * Android 7.1 (Fire OS 6, Fire TV Stick 4K 1st gen): one SurfaceView per grid tile crashes the MediaTek display
+     * driver (surfaceflinger in hwcomposer.mt8695 HWCDispatcher::present) within seconds of six of them appearing,
+     * restarting the TV's whole interface. A TextureView draws into the app's own window instead. Full screen keeps
+     * its SurfaceView: a single video surface is fine there.
+     */
+    private val texture = zoom || (!full && Build.VERSION.SDK_INT < Build.VERSION_CODES.O)
+    private val playerView = (if (texture) LayoutInflater.from(ctx).inflate(R.layout.player_texture, this, false) as PlayerView
                               else PlayerView(ctx)).apply {
         useController = false
         isFocusable = false
